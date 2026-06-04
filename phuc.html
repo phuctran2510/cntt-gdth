@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yêu Cầu Thuyết Trình & Demo Lab — Ứng Dụng CNTT GDTH- Trần Vĩnh Phúc</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-card2: #1c2230;
+    --border: rgba(255,255,255,0.08);
+    --border-bright: rgba(255,255,255,0.18);
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #484f58;
+    --accent-blue: #58a6ff;
+    --accent-teal: #39d353;
+    --accent-orange: #f0883e;
+    --accent-purple: #bc8cff;
+    --accent-pink: #ff7b72;
+    --accent-yellow: #e3b341;
+    --c1: #1f6feb;
+    --c2: #238636;
+    --c3: #9e6a03;
+    --c4: #8957e5;
+    --c5: #da3633;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1.5rem 4rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ─── HEADER ─── */
+  .page-header {
+    text-align: center;
+    padding: 3.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 0 0 4px 4px;
+  }
+  .badge-top {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    border: 1px solid rgba(88,166,255,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  h1 span { color: var(--accent-blue); }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* ─── META BOXES ─── */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 3rem;
+  }
+  .meta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .meta-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .meta-box .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .meta-box.blue .value { color: var(--accent-blue); }
+  .meta-box.green .value { color: var(--accent-teal); }
+  .meta-box.orange .value { color: var(--accent-orange); }
+  .meta-box.purple .value { color: var(--accent-purple); }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .num {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--c1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title.s2 .num { background: var(--c2); }
+  .section-title.s3 .num { background: var(--c3); }
+  .section-title.s4 .num { background: var(--c4); }
+  .section-title.s5 .num { background: var(--c5); }
+
+  /* ─── CHAPTER CARDS ─── */
+  .chapter-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .chapter-header {
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chapter-header:hover { background: rgba(255,255,255,0.03); }
+  .chap-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chap-badge.c1 { background: rgba(31,111,235,0.2); color: var(--accent-blue); border: 1px solid rgba(31,111,235,0.4); }
+  .chap-badge.c2 { background: rgba(35,134,54,0.2); color: var(--accent-teal); border: 1px solid rgba(35,134,54,0.4); }
+  .chap-badge.c3 { background: rgba(158,106,3,0.2); color: var(--accent-yellow); border: 1px solid rgba(158,106,3,0.4); }
+  .chap-badge.c4 { background: rgba(137,87,229,0.2); color: var(--accent-purple); border: 1px solid rgba(137,87,229,0.4); }
+  .chap-badge.c5 { background: rgba(218,54,51,0.2); color: var(--accent-pink); border: 1px solid rgba(218,54,51,0.4); }
+  .chapter-title { font-weight: 600; font-size: 0.95rem; flex: 1; }
+  .chapter-body { padding: 1.2rem 1.4rem; }
+
+  /* ─── PRODUCT TABLE ─── */
+  .product-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .product-table th {
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border);
+  }
+  .product-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .product-table tr:last-child td { border-bottom: none; }
+  .product-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag.classroom { background: rgba(31,111,235,0.15); color: #58a6ff; }
+  .tag.demo { background: rgba(35,134,54,0.15); color: #39d353; }
+  .tag.slide { background: rgba(158,106,3,0.15); color: #e3b341; }
+  .tag.present { background: rgba(137,87,229,0.15); color: #bc8cff; }
+
+  /* ─── TIMELINE / SCHEDULE ─── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--border-bright);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.62rem; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    border: 2px solid var(--bg);
+  }
+  .tl-item .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-blue);
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+  .tl-item .action { font-size: 0.9rem; font-weight: 500; }
+  .tl-item .detail { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ─── RUBRIC TABLE ─── */
+  .rubric-wrap { overflow-x: auto; }
+  .rubric-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .rubric-table th {
+    background: var(--bg-card2);
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .rubric-table td {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .rubric-table td:first-child { font-weight: 600; color: var(--text); font-size: 0.85rem; }
+  .rubric-table td.pts {
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent-yellow);
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    font-size: 0.9rem;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-icon {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border-bright);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .check-icon.done {
+    background: rgba(35,134,54,0.2);
+    border-color: var(--accent-teal);
+  }
+
+  /* ─── ALERT BOXES ─── */
+  .alert {
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 1.2rem;
+    border-left: 3px solid;
+  }
+  .alert.info { background: rgba(31,111,235,0.08); border-color: var(--accent-blue); }
+  .alert.warning { background: rgba(158,106,3,0.1); border-color: var(--accent-yellow); }
+  .alert.success { background: rgba(35,134,54,0.1); border-color: var(--accent-teal); }
+  .alert strong { font-weight: 600; display: block; margin-bottom: 4px; }
+
+  /* ─── DEMO STEPS ─── */
+  .demo-steps { counter-reset: demo-counter; }
+  .demo-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .demo-step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--bg-card2);
+    border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    flex-shrink: 0;
+  }
+  .demo-step-body { font-size: 0.88rem; line-height: 1.6; }
+  .demo-step-body strong { color: var(--text); font-weight: 600; }
+  .demo-step-body span { color: var(--text-muted); }
+
+  /* ─── GROUP ASSIGNMENT ─── */
+  .group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .group-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+  }
+  .group-box .group-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .group-box .group-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .group-box .group-scope {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── FOOTER ─── */
+  .page-footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  section { margin-bottom: 2.5rem; }
+
+  p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+  p strong { color: var(--text); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="page-header">
+  <div class="badge-top">ỨNG DỤNG CNTT · GIÁO DỤC TIỂU HỌC VIỆT NAM</div>
+  <div class="badge-top">Trần Vĩnh Phúc - phuctv@dlu.edu.vn - Khoa CNTT - Đại Học Đà Lạt</div>
+  <h1>Yêu Cầu <span>Thuyết Trình & Demo</span><br>Bài Tập Lab</h1>
+  <p class="subtitle">Các nhóm học viên thuyết trình sản phẩm đã thực hiện xuyên suốt 5 chương và demo trực tiếp trên Google Classroom</p>
+</header>
+
+<!-- ══════════════════════════════════════════
+     META INFO
+══════════════════════════════════════════ -->
+<div class="meta-grid">
+  <div class="meta-box blue">
+    <div class="label">Hình thức</div>
+    <div class="value">Nhóm 4–6 người</div>
+  </div>
+  <div class="meta-box green">
+    <div class="label">Thời gian / nhóm</div>
+    <div class="value">20–25 phút</div>
+  </div>
+  <div class="meta-box orange">
+    <div class="label">Tổng thời gian</div>
+    <div class="value">Buổi sáng CN (07/06/2026)</div>
+  </div>
+  <div class="meta-box purple">
+    <div class="label">Nền tảng demo</div>
+    <div class="value">Google Classroom</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 1 — TỔNG QUAN YÊU CẦU
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title">
+    <div class="num">I</div>
+    Tổng quan yêu cầu
+  </div>
+
+  <div class="alert info">
+    <strong>Mục tiêu của buổi thuyết trình</strong>
+    Mỗi nhóm chứng minh khả năng tích hợp CNTT vào dạy học tiểu học bằng cách trình bày <em>toàn bộ hành trình học tập</em> qua 5 chương (chương 4 có thể không báo cáo) — từ lý thuyết đến sản phẩm thực tế trên Google Classroom.
+  </div>
+
+  <div class="alert warning">
+    <strong>Lưu ý quan trọng</strong>
+    Demo phải được thực hiện <em>trực tiếp trên trình duyệt</em> — không dùng ảnh chụp màn hình hay video quay sẵn. Giảng Viên có quyền yêu cầu thao tác thêm bất kỳ chức năng nào trong hệ thống.
+  </div>
+
+  <p>Mỗi nhóm cần chuẩn bị màn hình mở sẵn Google Classroom đã thiết lập đầy đủ để demo trực tiếp.</p>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 2 — PHÂN CÔNG NHÓM
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title s2">
+    <div class="num">II</div>
+    Nội Dung chương trình 
+  </div>
+
+  <p>Mỗi nhóm trình bày <strong>01 sản phẩm của mình</strong> , đồng thời phải tích hợp minh họa trên Google Classroom. Các nhóm còn lại nhận xét và phản biện.</p>
+
+  <div class="group-grid">
+    <div class="group-box">
+      <div class="group-num">C 1</div>
+      <div class="group-title" style="color: var(--accent-blue);">Chương 1 — Tổng quan & Nền tảng</div>
+      <div class="group-scope">SAMR · DigComp 2.2 · Chính sách TT32 · Lab 1A/1B Google Workspace & M365 · IDP cá nhân</div>
+    </div>
+    <div class="group-box">
+      <div class="group-num">C 2</div>
+      <div class="group-title" style="color: var(--accent-teal);">Chương 2 — Thiết kế Học liệu Số</div>
+      <div class="group-scope">CLT · UDL 3.0 · Slide Master · Canva Edu · Video bài giảng OBS + CapCut · Lab 1–4</div>
+    </div>
+    <div class="group-box">
+      <div class="group-num">C 3</div>
+      <div class="group-title" style="color: var(--accent-yellow);">Chương 3 — LMS & Dạy học Trực tuyến</div>
+      <div class="group-scope">Google Classroom · Zoom/Meet · Kahoot · Quizizz · Mentimeter · Padlet · Blended Learning · Lab 5–6</div>
+    </div>
+    <div class="group-box">
+      <div class="group-num">C 4</div>
+      <div class="group-title" style="color: var(--accent-purple);">Chương 4 — Đánh giá Số & E-Portfolio</div>
+      <div class="group-scope">TT27/2020 · Rubric số · Seesaw · Book Creator · Data-Driven Teaching · Google Sheets Dashboard · Lab 8</div>
+    </div>
+    <div class="group-box">
+      <div class="group-num">C 5</div>
+      <div class="group-title" style="color: var(--accent-pink);">Chương 5 — AI, Lập trình & STEAM</div>
+      <div class="group-scope">Generative AI · UNESCO 2023 · Prompt Engineering · Computational Thinking · Scratch 3.0 · STEAM 5E · Lab 9–10</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 3 — SẢN PHẨM CẦN TRÌNH BÀY
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title s3">
+    <div class="num">III</div>
+    Sản phẩm cần thuyết trình theo từng chương
+  </div>
+
+  <!-- CHƯƠNG 1 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chap-badge c1">Chương 1</span>
+      <span class="chapter-title">Tổng quan — Ứng dụng CNTT trong GDTH Việt Nam</span>
+    </div>
+    <div class="chapter-body">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Sản phẩm / Bài tập</th>
+            <th style="width:35%">Nội dung cần trình bày</th>
+            <th style="width:30%">Demo trên Classroom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bảng phân tích SAMR</strong><br><span style="font-size:0.78rem;color:var(--text-muted)">Bài tập cá nhân</span></td>
+            <td>Quan sát 1 tiết dạy thực tế/video → phân tích từng hoạt động theo 4 mức SAMR → đề xuất nâng cấp</td>
+            <td><span class="tag classroom">Material</span> Đăng bảng phân tích dưới dạng Google Docs trong Classroom</td>
+          </tr>
+         
+          <tr>
+            <td><strong>Lab 1A: Google Workspace</strong><br><span style="font-size:0.78rem;color:var(--text-muted)">Lab thực hành</span></td>
+            <td>Thiết lập Google Classroom hoàn chỉnh: banner Canva, Drive PARA, mời HS, 3 loại bài tập, cấu hình thông báo Guardian</td>
+            <td><span class="tag demo">Live Demo</span> Mở lớp Classroom → show stream, classwork, people, grades</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHƯƠNG 2 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chap-badge c2">Chương 2</span>
+      <span class="chapter-title">Thiết kế Học liệu Số</span>
+    </div>
+    <div class="chapter-body">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Sản phẩm / Lab</th>
+            <th style="width:35%">Nội dung cần trình bày</th>
+            <th style="width:30%">Demo trên Classroom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab 1: Audit học liệu</strong></td>
+            <td>Checklist 10 tiêu chí CLT/UDL → phân tích slide cũ → chỉ ra lỗi Extraneous Load → phiên bản cải thiện</td>
+            <td><span class="tag slide">Slide</span> So sánh Before/After trực tiếp trên slide thuyết trình (Power Point " Cô bé quàng khăn đỏ")</td>
+          </tr>
+          <tr>
+            <td><strong>Lab 2: Bài giảng PPT/Slides chuẩn</strong><br><span style="font-size:0.78rem;color:var(--text-muted)">Nếu có thời gian</span></td>
+            <td>Slide Master + brand kit → animation có chủ đích (Appear/Fade/Trigger) → quiz nội bộ bằng hyperlink → peer review rubric 5 tiêu chí</td>
+            <td><span class="tag classroom">Material</span> Upload file PPT vào Classroom → demo trình chiếu trực tiếp</td>
+          </tr>
+          <tr>
+            <td><strong>Lab 3: Bộ học liệu Canva</strong><br><span style="font-size:0.78rem;color:var(--text-muted)">Chủ đề Môi trường (Hoặc bất kỳ chủ đề khác)</span></td>
+            <td> Flashcard (mặt trước/sau) + Infographic vòng tuần hoàn nước + Worksheet phân loại rác + Poster kêu gọi hành động + QR code</td>
+            <td><span class="tag classroom">Material</span> Đăng link Canva chia sẻ View Only vào Classroom + QR Code</td>
+          </tr>
+          <tr>
+            <td><strong>Lab 4: Video bài giảng 3–5 phút (Không bắt buộc)</strong></td>
+            <td>Kịch bản Hook→Nội dung→CTA → quay OBS (PiP webcam) → dựng CapCut (auto-caption, nhạc nền) → xuất 1080p</td>
+            <td><span class="tag demo">Live Demo</span> Phát video từ Google Drive được nhúng trong Classroom Assignment</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHƯƠNG 3 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chap-badge c3">Chương 3</span>
+      <span class="chapter-title">LMS & Dạy học Trực tuyến</span>
+    </div>
+    <div class="chapter-body">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Sản phẩm / Lab</th>
+            <th style="width:35%">Nội dung cần trình bày</th>
+            <th style="width:30%">Demo trên Classroom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab 5: Google Classroom toàn diện</strong></td>
+            <td>Các loại bài tập → Quiz Google Forms câu tự chấm → Gradebook → nhận diện HS cần hỗ trợ</td>
+            <td><span class="tag demo">Live Demo</span> Mở Classroom: tạo Quiz Assignment → chấm điểm inline → xem Gradebook CSV</td>
+          </tr>
+          
+          
+          <tr>
+            <td><strong>Lab 6: Quizizz adaptive + Mentimeter</strong></td>
+            <td>Các câu adaptive mode → homework mode có deadline → Mentimeter Word Cloud khởi động → Open-Ended thu ý kiến</td>
+            <td><span class="tag demo">Live Demo</span> Mở Quizizz → show thực tế</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHƯƠNG 4 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chap-badge c4">Chương 4</span>
+      <span class="chapter-title">Đánh giá Số & E-Portfolio (Chỉ phục vụ cho tham khảo không cần trình bày)</span>
+    </div>
+    <div class="chapter-body">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Sản phẩm / Lab</th>
+            <th style="width:35%">Nội dung cần trình bày</th>
+            <th style="width:30%">Demo trên Classroom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Rubric số 4×4 Google Classroom</strong></td>
+            <td>4 tiêu chí × 4 mức: Nội dung, Diễn đạt, Phong thái, Sáng tạo → mô tả hành vi quan sát được → demo chấm điểm inline với rubric</td>
+            <td><span class="tag demo">Live Demo</span> Vào Assignment → Rubric → chấm điểm click từng mức → tổng tự tính</td>
+          </tr>
+          <tr>
+            <td><strong>Seesaw (vai GV)</strong></td>
+            <td>Tạo lớp → import HS CSV → 3 Activities (record, chụp ảnh+voice, vẽ+text) → Moderation → QR Code login → kết nối PH</td>
+            <td><span class="tag demo">Live Demo</span> Mở app.seesaw.me → show QR Code → Activities → Family View</td>
+          </tr>
+          <tr>
+            <td><strong>Seesaw (vai HS) + Book Creator</strong></td>
+            <td>Trải nghiệm đăng bài bằng QR → Book Creator Portfolio 4 trang (giới thiệu, bài tốt x2, mục tiêu) → xuất PDF</td>
+            <td><span class="tag classroom">Assignment</span> Link Book Creator PDF + Link lớp Seesaw nộp qua Classroom</td>
+          </tr>
+          <tr>
+            <td><strong>Google Sheets Dashboard học tập</strong></td>
+            <td>Hàm AVERAGE/COUNTIF/PERCENTRANK → Pivot Table lọc HS dưới 5 → Conditional Formatting đỏ/vàng/xanh → Sparklines xu hướng → biểu đồ phân phối</td>
+            <td><span class="tag demo">Live Demo</span> Mở Sheets từ link trong Classroom → show dashboard + filter</td>
+          </tr>
+          <tr>
+            <td><strong>Newsletter Canva + Kế hoạch PH</strong></td>
+            <td>Newsletter A4 5 mục (tuần học, bài tập, sự kiện, gương sáng, lời khuyên PH) → kế hoạch giao tiếp 4 tuần đa kênh</td>
+            <td><span class="tag classroom">Material</span> Đăng PDF Newsletter + kế hoạch PH trong Classroom stream</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHƯƠNG 5 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chap-badge c5">Chương 5</span>
+      <span class="chapter-title">AI, Lập trình & STEAM</span>
+    </div>
+    <div class="chapter-body">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th style="width:35%">Sản phẩm / Lab</th>
+            <th style="width:35%">Nội dung cần trình bày</th>
+            <th style="width:30%">Demo trên Classroom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab 7: Prompt Engineering</strong></td>
+            <td>5 mẫu prompt chuẩn (5 yếu tố) → so sánh Few-shot vs Zero-shot → Chain-of-thought → chấm điểm output 1–5</td>
+            <td><span class="tag demo">Live Demo</span> Mở các Chatbox AI → chạy prompt mẫu trực tiếp → so sánh kết quả</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 4 — CẤU TRÚC TRÌNH BÀY
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title s4">
+    <div class="num">IV</div>
+    Cấu trúc bài thuyết trình (20–25 phút / nhóm)
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="time">0:00 – 2:00 · 2 phút</div>
+      <div class="action">Giới thiệu nhóm & bức tranh tổng quan</div>
+      <div class="detail">Tên nhóm, phân công vai trò, nêu chương phụ trách và kết nối với thực tiễn lớp tiểu học</div>
+    </div>
+    <div class="tl-item">
+      <div class="time">2:00 – 7:00 · 5 phút</div>
+      <div class="action">Trình bày lý thuyết cốt lõi của chương</div>
+      <div class="detail">Không đọc lại slide — giải thích bằng ngôn ngữ của nhóm + ví dụ thực tiễn lớp 1–5 VN; tối đa 5 slide, mỗi slide ≤3 ý chính</div>
+    </div>
+    <div class="tl-item">
+      <div class="time">7:00 – 17:00 · 10 phút</div>
+      <div class="action">Demo trực tiếp trên Google Classroom</div>
+      <div class="detail">Mở Classroom đã thiết lập → dẫn dắt từng bước theo kịch bản demo → chứng minh sản phẩm Lab hoạt động thực tế</div>
+    </div>
+    <div class="tl-item">
+      <div class="time">17:00 – 20:00 · 3 phút</div>
+      <div class="action">Phản chiếu & bài học rút ra</div>
+      <div class="detail">Điều gì khó nhất? Điều gì thay đổi cách nhóm sẽ dạy? Đề xuất cho GV tiểu học VN</div>
+    </div>
+    <div class="tl-item">
+      <div class="time">20:00 – 25:00 · 5 phút</div>
+      <div class="action">Hỏi đáp & phản biện</div>
+      <div class="detail">Giảng viên + 2 nhóm còn lại đặt câu hỏi; nhóm trình bày trả lời trong 5 phút</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 5 — KỊCH BẢN DEMO CLASSROOM
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title s5">
+    <div class="num">V</div>
+    Kịch bản demo Google Classroom — Checklist Gợi Ý Biểu Mẩu (Các nhóm có thể tạo các Checklist riêng)
+  </div>
+
+  <div class="alert success">
+    <strong>Yêu cầu thiết lập trước buổi thuyết trình</strong>
+   
+  </div>
+
+  <div class="two-col">
+    <div>
+      <p style="font-weight:600; color:var(--text); font-size:0.88rem; margin-bottom:10px;">Thiết lập Classroom cơ bản (tất cả nhóm)</p>
+      <ul class="checklist">
+        <li><div class="check-icon"></div><span>Lớp có tên, banner Canva chuyên nghiệp, mô tả rõ ràng</span></li>
+        <li><div class="check-icon"></div><span>Ít nhất 3 topics/chủ đề trong Classwork</span></li>
+        <li><div class="check-icon"></div><span>Ít nhất 1 Assignment có Rubric đính kèm</span></li>
+        <li><div class="check-icon"></div><span>Ít nhất 1 Quiz Assignment (Google Forms tự chấm)</span></li>
+        <li><div class="check-icon"></div><span>Ít nhất 1 Material có file đính kèm hoặc link ngoài</span></li>
+        <li><div class="check-icon"></div><span>Gradebook có điểm ít nhất 3 bài tập</span></li>
+        <li><div class="check-icon"></div><span>Stream có ít nhất 1 thông báo cho lớp</span></li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-weight:600; color:var(--text); font-size:0.88rem; margin-bottom:10px;">Sản phẩm nâng cao theo chương phụ trách</p>
+      <ul class="checklist">
+        <li><div class="check-icon"></div><span><strong>C2:</strong> Video bài giảng nhúng từ Drive hoặc YouTube Unlisted</span></li>
+        <li><div class="check-icon"></div><span><strong>C3:</strong> Link Kahoot/Quizizz đính kèm trong Assignment</span></li>
+        <li><div class="check-icon"></div><span><strong>C3:</strong> Link Padlet KWL Chart chia sẻ trong Material</span></li>
+        <li><div class="check-icon"></div><span><strong>C4:</strong> Link Google Sheets Dashboard trong Material</span></li>
+        <li><div class="check-icon"></div><span><strong>C4:</strong> Link Seesaw lớp học + QR Code login đính kèm</span></li>
+        <li><div class="check-icon"></div><span><strong>C5:</strong> Link Scratch 2 dự án + link Book Creator</span></li>
+        <li><div class="check-icon"></div><span><strong>C5:</strong> KHBD AI + Báo cáo fact-check đính kèm Google Docs</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p style="font-weight:600; color:var(--text); font-size:0.88rem; margin-bottom:14px;">Các bước demo bắt buộc trong 10 phút</p>
+  <div class="demo-steps">
+    <div class="demo-step">
+      <div class="demo-step-num">1</div>
+      <div class="demo-step-body"><strong>Mở Classroom → Stream</strong> <span>— Show thông báo lớp, giải thích cách GV giao tiếp với HS và PH từ đây</span></div>
+    </div>
+    <div class="demo-step">
+      <div class="demo-step-num">2</div>
+      <div class="demo-step-body"><strong>Vào tab Classwork</strong> <span>— Di chuyển qua các topic, click vào từng loại bài tập (Assignment, Quiz, Material) và giải thích cách HS nhìn thấy</span></div>
+    </div>
+   
+    <div class="demo-step">
+      <div class="demo-step-num">3</div>
+      <div class="demo-step-body"><strong>Mở Quiz Assignment (Google Forms)</strong> <span>— Chạy thử 2–3 câu, show kết quả tự chấm ngay, vào Item Analysis xem câu nào HS sai nhiều nhất</span></div>
+    </div>
+    <div class="demo-step">
+      <div class="demo-step-num">4</div>
+      <div class="demo-step-body"><strong>Vào Gradebook</strong> <span>— Show danh sách điểm, lọc HS điểm thấp, giải thích cách dùng dữ liệu để hỗ trợ kịp thời; demo xuất CSV</span></div>
+    </div>
+    <div class="demo-step">
+      <div class="demo-step-num">5</div>
+      <div class="demo-step-body"><strong>Demo sản phẩm đặc thù của chương</strong> <span>— Mở link công cụ liên quan (Seesaw / Scratch / Quizizz / Sheets Dashboard...) và chứng minh hoạt động end-to-end</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 6 — RUBRIC CHẤM ĐIỂM
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title">
+    <div class="num">VI</div>
+    Rubric chấm điểm (100 điểm)
+  </div>
+
+  <div class="rubric-wrap">
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th style="width:22%">Tiêu chí</th>
+          <th style="width:26%">Xuất sắc (Đủ điểm)</th>
+          <th style="width:26%">Đạt (−20–30%)</th>
+          <th style="width:14%">Cần cải thiện (−50%)</th>
+          <th style="width:12%">Điểm tối đa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nội dung lý thuyết</td>
+          <td>Giải thích chính xác, ví dụ thực tiễn VN, kết nối được với lớp tiểu học thực tế</td>
+          <td>Đúng nhưng thiếu ví dụ cụ thể hoặc ví dụ chưa phù hợp lứa tuổi</td>
+          <td>Sai nội dung hoặc chỉ đọc lại slide</td>
+          <td class="pts">25</td>
+        </tr>
+        <tr>
+          <td>Sản phẩm Lab</td>
+          <td>Đầy đủ, chất lượng cao, đúng yêu cầu từng Lab; có sáng tạo riêng của nhóm</td>
+          <td>Đủ số lượng nhưng chất lượng chưa đồng đều; thiếu 1–2 chi tiết</td>
+          <td>Thiếu nhiều sản phẩm hoặc sản phẩm không hoàn chỉnh</td>
+          <td class="pts">25</td>
+        </tr>
+        <tr>
+          <td>Demo Classroom</td>
+          <td>Lớp thiết lập hoàn chỉnh, demo mượt mà không lỗi, giải thích rõ từng bước, tương tác tốt với giám khảo</td>
+          <td>Thiết lập đủ nhưng demo còn lúng túng; bỏ sót 1–2 bước bắt buộc</td>
+          <td>Classroom chưa thiết lập đủ; demo lỗi nhiều hoặc không thực hiện được</td>
+          <td class="pts">30</td>
+        </tr>
+        <tr>
+          <td>Phản chiếu & ứng dụng</td>
+          <td>Nêu được bài học cụ thể, khả thi cho GV tiểu học VN; liên hệ bối cảnh trường thực tế</td>
+          <td>Phản chiếu chung chung, thiếu tính thực tiễn</td>
+          <td>Không có phần phản chiếu hoặc quá ngắn</td>
+          <td class="pts">10</td>
+        </tr>
+        <tr>
+          <td>Hỏi đáp & phản biện</td>
+          <td>Trả lời tự tin, chính xác, có thêm ví dụ minh họa; thừa nhận giới hạn một cách trung thực</td>
+          <td>Trả lời được nhưng còn không chắc chắn ở một số câu</td>
+          <td>Không trả lời được hoặc trả lời sai</td>
+          <td class="pts">10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHẦN 7 — LƯU Ý CUỐI
+══════════════════════════════════════════ -->
+<section>
+  <div class="section-title">
+    <div class="num">VII</div>
+    Lưu ý kỹ thuật & chuẩn bị
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="alert warning">
+        <strong>Kỹ thuật (cần kiểm tra trước 30 phút)</strong>
+        Đăng nhập tài khoản Google trên máy demo. Mở sẵn tất cả tab cần thiết. Tắt thông báo hệ thống. Kiểm tra kết nối internet dự phòng (hotspot điện thoại).
+      </div>
+      <div class="alert info">
+        <strong>File dự phòng</strong>
+        Lưu bản chụp màn hình các bước quan trọng vào Google Drive phòng trường hợp mất mạng. Không thay thế demo live nhưng dùng khi cần giải thích nhanh.
+      </div>
+    </div>
+    <div>
+      <div class="alert success">
+        <strong>Phân công trong nhóm đề xuất</strong>
+        1 người dẫn slide thuyết trình; 1 người thao tác demo Classroom; 1–2 người sẵn sàng trả lời câu hỏi kỹ thuật; 1 người quản lý thời gian và điều phối.
+      </div>
+      <div class="alert info">
+        <strong>Nộp trước buổi thuyết trình</strong>
+        Gửi link Google Slides + link Classroom lớp học vào Google Classroom chung của khóa học .
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="page-footer">
+  Ứng Dụng CNTT trong Giáo dục Tiểu học Việt Nam · Khoa CNTT – Trường Đại học Đà Lạt · phuctv@dlu.edu.vn
+</footer>
+
+</body>
+</html>
